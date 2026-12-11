@@ -27,11 +27,25 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Unpack source
+      - name: Unpack newest source snapshot
         run: |
-          if [ -f tarjem-source.zip ]; then SRC=tarjem-source.zip; else SRC=4-tarjem-source.zip; fi
-          mkdir -p src && unzip -q -o "$SRC" -d src
-          ls src | head
+          BEST=""; BESTCODE=-1
+          for z in *tarjem-source*.zip; do
+            [ -f "$z" ] || continue
+            tmp=$(mktemp -d)
+            unzip -q -o "$z" -d "$tmp" || { rm -rf "$tmp"; continue; }
+            f=$(find "$tmp" -maxdepth 3 -path "*/app/build.gradle" | head -1)
+            [ -z "$f" ] && f=$(find "$tmp" -maxdepth 2 -name build.gradle | head -1)
+            code=$(grep -oP 'versionCode \K[0-9]+' "$f" 2>/dev/null | head -1)
+            [ -z "$code" ] && code=0
+            echo "$z -> versionCode $code"
+            if [ "$code" -gt "$BESTCODE" ]; then BESTCODE=$code; BEST=$z; fi
+            rm -rf "$tmp"
+          done
+          if [ -z "$BEST" ]; then echo "no source zip found"; exit 1; fi
+          echo "chosen $BEST (versionCode $BESTCODE)"
+          mkdir -p src && unzip -q -o "$BEST" -d src
+          grep -n 'versionCode\|versionName' src/app/build.gradle | head -4
 
       - name: Keystore (optional)
         id: ks
