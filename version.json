@@ -1,7 +1,7 @@
 {
-  "versionCode": 4,
-  "versionName": "0.4",
-  "apkUrl": "https://github.com/y21uu2/tarjem/releases/download/v0.4/TARJEM-v0.4-arm64.apk",
-  "sha256": "90f0506563fef45e3c50f4ec42758104d28dab62461636286c142ab0ecdfecce",
-  "notes": "v0.4: تحديث ذاتي + مفتاح توقيع ثابت + إصلاحات استقرار"
+  "versionCode": 6,
+  "versionName": "0.6",
+  "apkUrl": "https://github.com/y21uu2/tarjem/releases/download/v0.6/TARJEM-v0.6-arm64.apk",
+  "sha256": "a955e48cbe1d43cc0f4575ea3afb183e6603aad9ee5079edca438fc0793c1a2c",
+  "notes": "auto build"
 }
